@@ -128,18 +128,18 @@
 import axios from 'axios'
 
 export default {
-  name: 'ProfileView',
+  name: 'ProfileView', // 个人资料页面组件
   data() {
     return {
-      userEmail: '',
-      isAdminMode: false,
-      showPasswordDialog: false,
-      updating: false,
-      passwordForm: {
+      userEmail: '', // 用户邮箱
+      isAdminMode: false, // 是否为管理员模式
+      showPasswordDialog: false, // 是否显示修改密码对话框
+      updating: false, // 是否正在更新密码
+      passwordForm: { // 密码表单数据
         newPassword: '',
         confirmPassword: ''
       },
-      teamMembers: [
+      teamMembers: [ // 团队成员信息
         {
           id: 1,
           name: 'Mountain',
@@ -169,7 +169,7 @@ export default {
           avatar: '/4.jpg'
         }
       ],
-      passwordDialog: {
+      passwordDialog: { // 管理员密码验证对话框
         show: false,
         password: '',
         verifying: false,
@@ -178,7 +178,7 @@ export default {
     }
   },
   setup() {
-    const API_BASE_URL = 'http://localhost:8888'
+    const API_BASE_URL = 'http://localhost:8888' // API基础地址
     return {
       API_BASE_URL
     }
@@ -188,11 +188,13 @@ export default {
     this.isAdminMode = localStorage.getItem('isAdminMode') === 'true'
   },
   methods: {
+    // 退出登录
     logout() {
       localStorage.removeItem('isAuthenticated')
       localStorage.removeItem('userEmail')
       this.$router.push('/')
     },
+    // 更新用户密码
     async updatePassword() {
       if (this.passwordForm.newPassword !== this.passwordForm.confirmPassword) {
         alert('新密码不匹配！')
@@ -229,17 +231,19 @@ export default {
         this.updating = false
       }
     },
+    // 切换用户/管理员模式
     async toggleMode() {
       if (!this.isAdminMode) {
-        // Switching to admin mode - show password verification modal
+        // 切换到管理员模式 - 显示密码验证对话框
         this.showAdminPasswordDialog()
       } else {
-        // Switching to user mode
+        // 切换到用户模式
         this.isAdminMode = false
         localStorage.setItem('isAdminMode', 'false')
         this.$router.push('/dashboard')
       }
     },
+    // 显示管理员密码验证对话框
     showAdminPasswordDialog() {
       this.passwordDialog = {
         show: true,
@@ -253,9 +257,11 @@ export default {
         }
       })
     },
+    // 隐藏管理员密码验证对话框
     hidePasswordDialog() {
       this.passwordDialog.show = false
     },
+    // 确认管理员密码
     async confirmPassword() {
       if (!this.passwordDialog.password.trim()) {
         this.passwordDialog.error = '请输入密码'

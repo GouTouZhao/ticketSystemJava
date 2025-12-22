@@ -115,7 +115,7 @@ const handleSubmit = async () => {
   
   try {
     if (isSignIn.value) {
-      // Login logic - using POST /user/login
+      // 登录逻辑 - 使用POST /user/login
       const response = await axios.post(`${API_BASE_URL}/user/login`, {
         id: email.value,
         password: password.value
@@ -190,7 +190,7 @@ const clearForm = () => {
 }
 
 const showToast = (message, type = 'success') => {
-  // Clear any existing timer
+  // 清除任何现有的定时器
   if (toastTimer) {
     clearTimeout(toastTimer)
   }
@@ -201,7 +201,7 @@ const showToast = (message, type = 'success') => {
     type
   }
   
-  // Auto-hide after 4 seconds
+  // 4秒后自动隐藏
   toastTimer = setTimeout(() => {
     hideToast()
   }, 4000)

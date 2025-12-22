@@ -153,23 +153,23 @@
 import axios from 'axios'
 
 export default {
-  name: 'OrderManagementView',
+  name: 'OrderManagementView', // 订单管理页面组件
   data() {
     return {
-      userEmail: '',
-      isAdminMode: false,
-      orders: [],
-      searchQuery: '',
-      loading: false,
-      deleting: false,
-      error: null,
-      passwordDialog: {
+      userEmail: '', // 用户邮箱
+      isAdminMode: false, // 是否为管理员模式
+      orders: [], // 订单列表
+      searchQuery: '', // 搜索查询
+      loading: false, // 是否正在加载
+      deleting: false, // 是否正在删除
+      error: null, // 错误信息
+      passwordDialog: { // 管理员密码验证对话框
         show: false,
         password: '',
         verifying: false,
         error: ''
       },
-      deleteDialog: {
+      deleteDialog: { // 删除确认对话框
         show: false,
         orderId: '',
         deleting: false
@@ -177,7 +177,7 @@ export default {
     }
   },
   setup() {
-    const API_BASE_URL = 'http://localhost:8888'
+    const API_BASE_URL = 'http://localhost:8888' // API基础地址
     return {
       API_BASE_URL
     }
@@ -203,23 +203,26 @@ export default {
     this.loadOrders()
   },
   methods: {
+    // 退出登录
     logout() {
       localStorage.removeItem('isAuthenticated')
       localStorage.removeItem('userEmail')
       localStorage.removeItem('isAdminMode')
       this.$router.push('/')
     },
+    // 切换用户/管理员模式
     async toggleMode() {
       if (!this.isAdminMode) {
-        // Switching to admin mode - show password verification modal
+        // 切换到管理员模式 - 显示密码验证对话框
         this.showPasswordDialog()
       } else {
-        // Switching to user mode
+        // 切换到用户模式
         this.isAdminMode = false
         localStorage.setItem('isAdminMode', 'false')
         this.$router.push('/dashboard')
       }
     },
+    // 显示管理员密码验证对话框
     showPasswordDialog() {
       this.passwordDialog = {
         show: true,
@@ -233,9 +236,11 @@ export default {
         }
       })
     },
+    // 隐藏管理员密码验证对话框
     hidePasswordDialog() {
       this.passwordDialog.show = false
     },
+    // 确认管理员密码
     async confirmPassword() {
       if (!this.passwordDialog.password.trim()) {
         this.passwordDialog.error = '请输入密码'
@@ -266,6 +271,7 @@ export default {
         this.passwordDialog.verifying = false
       }
     },
+    // 加载订单列表
     async loadOrders() {
       if (!this.isAdminMode) {
         this.error = '需要管理员权限才能查看订单'
@@ -292,9 +298,11 @@ export default {
         this.loading = false
       }
     },
+    // 搜索订单
     searchOrders() {
-      // The filtering is handled by the computed property
+      // 过滤由计算属性处理
     },
+    // 删除订单
     async deleteOrder(orderId) {
       if (!this.isAdminMode) {
         this.error = '需要管理员权限才能删除订单'
@@ -303,6 +311,7 @@ export default {
 
       this.showDeleteDialog(orderId)
     },
+    // 显示删除对话框
     showDeleteDialog(orderId) {
       this.deleteDialog = {
         show: true,
@@ -310,9 +319,11 @@ export default {
         deleting: false
       }
     },
+    // 隐藏删除对话框
     hideDeleteDialog() {
       this.deleteDialog.show = false
     },
+    // 确认删除
     async confirmDelete() {
       this.deleteDialog.deleting = true
 
@@ -321,7 +332,7 @@ export default {
         
         if (response.data.code === '200') {
           this.hideDeleteDialog()
-          await this.loadOrders() // Reload the orders list
+          await this.loadOrders() // 重新加载订单列表
         } else {
           alert(response.data.msg || '删除订单失败')
         }

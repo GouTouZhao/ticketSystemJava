@@ -176,23 +176,23 @@
 import axios from 'axios'
 
 export default {
-  name: 'AdminDashboardView',
+  name: 'AdminDashboardView', // 管理员仪表板页面组件
   data() {
     return {
-      userEmail: '',
-      isAdminMode: true,
-      users: [],
-      filteredUsers: [],
-      searchQuery: '',
-      showAddUserModal: false,
-      showUserDetailModal: false,
-      selectedUser: null,
-      newUser: {
+      userEmail: '', // 用户邮箱
+      isAdminMode: true, // 是否为管理员模式
+      users: [], // 用户列表
+      filteredUsers: [], // 过滤后的用户列表
+      searchQuery: '', // 搜索查询
+      showAddUserModal: false, // 是否显示添加用户对话框
+      showUserDetailModal: false, // 是否显示用户详情对话框
+      selectedUser: null, // 选中的用户
+      newUser: { // 新用户数据
         email: '',
         password: '',
         confirmPassword: ''
       },
-      toast: {
+      toast: { // Toast提示通知
         show: false,
         message: '',
         type: 'success'
@@ -205,6 +205,7 @@ export default {
     this.loadUsers()
   },
   methods: {
+    // 加载用户列表
     async loadUsers() {
       try {
         const API_BASE_URL = 'http://localhost:8888'
@@ -232,6 +233,7 @@ export default {
         this.filteredUsers = [...this.users]
       }
     },
+    // 过滤用户列表
     filterUsers() {
       if (!this.searchQuery) {
         this.filteredUsers = [...this.users]
@@ -241,6 +243,7 @@ export default {
         )
       }
     },
+    // 删除用户
     async deleteUser(user) {
       if (!confirm(`确定要删除用户 ${user.id} 吗？`)) {
         return
@@ -261,10 +264,12 @@ export default {
         this.showToast('删除失败: ' + error.message, 'error')
       }
     },
+    // 查看用户详情
     viewUser(user) {
       this.selectedUser = user
       this.showUserDetailModal = true
     },
+    // 添加新用户
     async addUser() {
       if (this.newUser.password !== this.newUser.confirmPassword) {
         this.showToast('密码不匹配', 'error')
@@ -290,9 +295,11 @@ export default {
         this.showToast('添加失败: ' + error.message, 'error')
       }
     },
+    // 刷新用户列表
     refreshUsers() {
       this.loadUsers()
     },
+    // 切换用户/管理员模式
     toggleMode() {
       this.isAdminMode = !this.isAdminMode
       localStorage.setItem('isAdminMode', this.isAdminMode.toString())
@@ -309,6 +316,7 @@ export default {
       localStorage.removeItem('isAdminMode')
       this.$router.push('/')
     },
+    // 关闭添加用户对话框
     closeAddUserModal() {
       this.showAddUserModal = false
       this.newUser = {

@@ -171,24 +171,22 @@
 import axios from 'axios'
 
 export default {
-  name: 'DashboardView',
+  name: 'DashboardView', // 仪表板页面组件
   data() {
     return {
-      userEmail: '',
-      isAdminMode: false,
-      userTickets: [],
-      selectedTicket: null,
-      loading: false,
-      error: null,
-      refunding: false,
-      refundDialog: {
+      userEmail: '', // 用户邮箱
+      isAdminMode: false, // 是否为管理员模式
+      userTickets: [], // 用户机票列表
+      selectedTicket: null, // 选中的机票
+      refunding: false, // 是否正在退票
+      refundDialog: { // 退票对话框
         show: false,
         orderId: '',
         flightNumber: '',
         route: '',
         price: 0
       },
-      passwordDialog: {
+      passwordDialog: { // 管理员密码验证对话框
         show: false,
         password: '',
         verifying: false,
@@ -197,7 +195,7 @@ export default {
     }
   },
   setup() {
-    const API_BASE_URL = 'http://localhost:8888'
+    const API_BASE_URL = 'http://localhost:8888' // API基础地址
     return {
       API_BASE_URL
     }
@@ -208,6 +206,7 @@ export default {
     this.loadUserTickets()
   },
   methods: {
+    // 加载用户机票列表
     async loadUserTickets() {
       this.loading = true
       this.error = null
@@ -237,9 +236,11 @@ export default {
         this.loading = false
       }
     },
+    // 选中机票
     selectTicket(ticket) {
       this.selectedTicket = ticket
     },
+    // 显示退票对话框
     showRefundDialog() {
       if (!this.selectedTicket) return
       
@@ -282,17 +283,19 @@ export default {
         this.refunding = false
       }
     },
+    // 切换用户/管理员模式
     async toggleMode() {
       if (!this.isAdminMode) {
-        // Switching to admin mode - show password verification modal
+        // 切换到管理员模式 - 显示密码验证对话框
         this.showPasswordDialog()
       } else {
-        // Switching to user mode
+        // 切换到用户模式
         this.isAdminMode = false
         localStorage.setItem('isAdminMode', 'false')
         this.$router.push('/dashboard')
       }
     },
+    // 显示管理员密码验证对话框
     showPasswordDialog() {
       this.passwordDialog = {
         show: true,
@@ -306,9 +309,11 @@ export default {
         }
       })
     },
+    // 隐藏管理员密码验证对话框
     hidePasswordDialog() {
       this.passwordDialog.show = false
     },
+    // 确认管理员密码
     async confirmPassword() {
       if (!this.passwordDialog.password.trim()) {
         this.passwordDialog.error = '请输入密码'

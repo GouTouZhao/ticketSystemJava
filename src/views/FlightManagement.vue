@@ -155,15 +155,15 @@
 import axios from 'axios'
 
 export default {
-  name: 'FlightManagementView',
+  name: 'FlightManagementView', // 航班管理页面组件
   data() {
     return {
-      userEmail: '',
-      isAdminMode: false,
-      adding: false,
-      successMessage: '',
-      error: null,
-      flightForm: {
+      userEmail: '', // 用户邮箱
+      isAdminMode: false, // 是否为管理员模式
+      adding: false, // 是否正在添加航班
+      successMessage: '', // 成功消息
+      error: null, // 错误信息
+      flightForm: { // 航班表单数据
         flightNumber: '',
         departureLocation: '',
         arrivalLocation: '',
@@ -177,7 +177,7 @@ export default {
     }
   },
   setup() {
-    const API_BASE_URL = 'http://localhost:8888'
+    const API_BASE_URL = 'http://localhost:8888' // API基础地址
     return {
       API_BASE_URL
     }
@@ -187,15 +187,17 @@ export default {
     this.isAdminMode = localStorage.getItem('isAdminMode') === 'true'
   },
   methods: {
+    // 退出登录
     logout() {
       localStorage.removeItem('isAuthenticated')
       localStorage.removeItem('userEmail')
       localStorage.removeItem('isAdminMode')
       this.$router.push('/')
     },
+    // 切换用户/管理员模式
     async toggleMode() {
       if (!this.isAdminMode) {
-        // Switching to admin mode - require password verification
+        // 切换到管理员模式 - 需要密码验证
         const password = prompt('请输入管理员密码：')
         if (!password) return
         
@@ -217,12 +219,13 @@ export default {
           alert('验证失败，请稍后重试')
         }
       } else {
-        // Switching to user mode
+        // 切换到用户模式
         this.isAdminMode = false
         localStorage.setItem('isAdminMode', 'false')
         this.$router.push('/dashboard')
       }
     },
+    // 添加航班
     async addFlight() {
       if (!this.isAdminMode) {
         this.error = '需要管理员权限才能添加航班'
@@ -234,7 +237,7 @@ export default {
       this.successMessage = ''
 
       try {
-        // Convert dates from 年/月/日 format to YYYY-MM-DD format for API
+        // 将日期从年/月/日格式转换为YYYY-MM-DD格式用于API
         let formattedDepartureDate = this.flightForm.departureDate
         let formattedArrivalDate = this.flightForm.arrivalDate
         
@@ -273,6 +276,7 @@ export default {
         this.adding = false
       }
     },
+    // 重置表单
     resetForm() {
       this.flightForm = {
         flightNumber: '',

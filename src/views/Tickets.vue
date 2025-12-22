@@ -187,28 +187,28 @@
 import axios from 'axios'
 
 export default {
-  name: 'TicketsView',
+  name: 'TicketsView', // 机票查询页面组件
   data() {
     return {
-      userEmail: '',
-      isAdminMode: false,
-      searchForm: {
-        departureLocation: '',
-        arrivalLocation: '',
-        departureDate: ''
+      userEmail: '', // 用户邮箱
+      isAdminMode: false, // 是否为管理员模式
+      searchForm: { // 搜索表单数据
+        departureLocation: '', // 出发地
+        arrivalLocation: '', // 目的地
+        departureDate: '' // 出发日期
       },
-      flights: [],
-      loading: false,
-      error: null,
-      hasSearched: false,
-      selectedFlight: null,
-      buying: false,
-      toast: {
+      flights: [], // 航班列表
+      loading: false, // 是否正在加载
+      error: null, // 错误信息
+      hasSearched: false, // 是否已经搜索
+      selectedFlight: null, // 选中的航班
+      buying: false, // 是否正在购买
+      toast: { // 提示信息
         show: false,
         message: '',
         type: 'success'
       },
-      passwordDialog: {
+      passwordDialog: { // 管理员密码验证对话框
         show: false,
         password: '',
         verifying: false,
@@ -217,7 +217,7 @@ export default {
     }
   },
   setup() {
-    const API_BASE_URL = 'http://localhost:8888'
+    const API_BASE_URL = 'http://localhost:8888' // API基础地址
     let toastTimer = null
     return {
       API_BASE_URL,
@@ -229,14 +229,17 @@ export default {
     this.isAdminMode = localStorage.getItem('isAdminMode') === 'true'
   },
   methods: {
+    // 退出登录
     logout() {
       localStorage.removeItem('isAuthenticated')
       localStorage.removeItem('userEmail')
       this.$router.push('/')
     },
+    // 选中航班
     selectFlight(flight) {
       this.selectedFlight = flight
     },
+    // 购买机票
     async buyTicket() {
       if (!this.selectedFlight) return
       
@@ -267,6 +270,7 @@ export default {
         this.buying = false
       }
     },
+    // 搜索航班
     async searchFlights() {
       if (!this.searchForm.departureLocation || !this.searchForm.arrivalLocation || !this.searchForm.departureDate) {
         this.error = '请填写所有搜索字段'
@@ -279,7 +283,7 @@ export default {
       this.selectedFlight = null
 
       try {
-        // Convert date from 年/月/日 format to YYYY-MM-DD format for API
+        // 将日期从年/月/日格式转换为YYYY-MM-DD格式用于API
         let formattedDate = this.searchForm.departureDate
         if (formattedDate && formattedDate.includes('/')) {
           const parts = formattedDate.split('/')
@@ -311,7 +315,7 @@ export default {
       }
     },
     showToast(message, type = 'success') {
-      // Clear any existing timer
+      // 清除任何现有的定时器
       if (this.toastTimer) {
         clearTimeout(this.toastTimer)
       }
@@ -333,17 +337,19 @@ export default {
         this.toastTimer = null
       }
     },
+    // 切换用户/管理员模式
     async toggleMode() {
       if (!this.isAdminMode) {
-        // Switching to admin mode - show password verification modal
+        // 切换到管理员模式 - 显示密码验证对话框
         this.showPasswordDialog()
       } else {
-        // Switching to user mode
+        // 切换到用户模式
         this.isAdminMode = false
         localStorage.setItem('isAdminMode', 'false')
         this.$router.push('/dashboard')
       }
     },
+    // 显示管理员密码验证对话框
     showPasswordDialog() {
       this.passwordDialog = {
         show: true,
@@ -357,9 +363,11 @@ export default {
         }
       })
     },
+    // 隐藏管理员密码验证对话框
     hidePasswordDialog() {
       this.passwordDialog.show = false
     },
+    // 确认管理员密码
     async confirmPassword() {
       if (!this.passwordDialog.password.trim()) {
         this.passwordDialog.error = '请输入密码'
